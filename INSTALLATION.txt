@@ -1,0 +1,17 @@
+INSTALLATION — PROFILS PUBLICS (Cloudflare Pages + Supabase)
+
+Le fichier index.html est préconfiguré avec l’URL du projet Supabase et sa clé Publishable publique.
+
+1. Dans Supabase, ouvre Authentication > Sign In / Providers (ou Providers).
+2. Active Anonymous Sign-Ins / Anonymous users. Le site utilise une session anonyme pour que chaque navigateur puisse créer et modifier son profil.
+3. Le script supabase-setup.sql doit avoir été exécuté dans SQL Editor.
+4. Déploie index.html ET le fichier _redirects à la racine de Cloudflare Pages. _redirects permet aux liens /u/identifiant de fonctionner sans 404.
+5. Ouvre la page d’accueil, choisis un pseudo et un identifiant public (ex. noham), puis clique sur « Publier et partager ».
+6. Teste le lien généré dans une fenêtre privée.
+
+IMPORTANT
+- La clé Publishable intégrée à index.html est publique et prévue pour le navigateur. Ne place jamais une clé Secret ou service_role dans le HTML.
+- Les profils sont publics.
+- Pour modifier un profil, conserve le même navigateur et ses données de site : la session anonyme y est stockée.
+- Si tu changes d’appareil ou effaces les données du navigateur, tu ne récupéreras pas automatiquement la propriété du profil. Il n’y a pas encore de connexion par e-mail/mot de passe.
+- Les avatars et images sont enregistrés avec le profil. Les vidéos et musiques restent des aperçus locaux dans cette version.
